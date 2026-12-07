@@ -1,24 +1,55 @@
-# Prakash - Cinematic Portfolio
+# Prakash P — Developer Portfolio
 
-A high-performance modern developer portfolio featuring an interactive, full-page transparent scroll animation, responsive layouts for both mobile and desktop screens, and sleek glassmorphic UI.
+Interactive developer portfolio built with **HTML5 Canvas**, **CSS3**, and **Vanilla JavaScript (ES6+)**, deployed on **Vercel** at [portfolio-frames-transparent.vercel.app](https://portfolio-frames-transparent.vercel.app).
+
+---
 
 ## Features
 
-- **Seamless Transparent Scroll Animation:** 240 high-resolution WebP frames dynamically rendered on HTML5 canvas with zero red fringe and smooth inertia interpolation (LERP).
-- **Responsive Design:** Adaptive experience across mobile devices (with full-screen mobile menu drawer) and desktop browsers.
-- **Fast & Lightweight:** Two-phase progressive loading with immediate interactivity and keyframe caching.
-- **Vercel Optimized:** Configured for Vercel edge caching and static performance.
+- **Transparent Scroll-Driven Canvas Animation:** Renders 240 alpha-keyed WebP frames (`frames-transparent/`) on a DPR-scaled HTML5 2D Canvas with LERP inertia interpolation.
+- **Two-Phase Progressive Asset Loader:** Preloads evenly spaced keyframes concurrently first (`MAX_CONCURRENT = 12`), then streams intermediate frames and prioritizes frames near the active scroll position.
+- **Responsive Mobile Drawer & Dark Editorial Layout:** Clean single-page navigation across Projects, Education & Skills, Work Process, and Contact.
+- **Static Server & Vercel Edge Caching:** Includes `dev-server.js` with path-boundary checking and `vercel.json` immutable cache headers for WebP frames.
 
-## Tech Stack
+---
 
-- **Frontend:** Vanilla HTML5, CSS3, Modern JavaScript (ES6+)
-- **Canvas Engine:** Dual-buffer HTML5 2D Canvas with sub-pixel interpolation
-- **Hosting:** Vercel
+## Folder Structure
 
-## Local Development
-
-```bash
-# Start local development server
-npm run dev
-# Open http://localhost:3000 in your browser
+```text
+.
+├── .github/workflows/ci.yml              # CI running server tests and asset checks
+├── assets/                               # Project preview images
+├── frames-transparent/                   # 240 alpha-transparent WebP animation frames
+├── tests/                                # Automated server & asset tests
+├── convert_frames_to_transparent.py      # Offline Python chroma-keying pipeline
+├── dev-server.js                         # Local static Node HTTP server
+├── index.html                            # Portfolio markup & verified project links
+├── script.js                             # Canvas scroll engine & UI interactivity
+├── style.css                             # Dark theme & responsive layout styles
+├── test_cdp.py                           # Local HTTP frame availability check script
+└── vercel.json                           # Static routing & cache headers
 ```
+
+---
+
+## Local Development & Verification
+
+1. Start the local server:
+   ```bash
+   npm run dev
+   ```
+   Open [http://localhost:3000](http://localhost:3000).
+
+2. Run automated tests (verifies static HTTP serving, path traversal defense, `index.html`, and all 240 WebP frames):
+   ```bash
+   npm test
+   ```
+
+3. Optional offline frame regeneration (`convert_frames_to_transparent.py`) requires `pillow`, `numpy`, and `scipy` plus a local `ezgif-6691b0d7d5062ee0-jpg/` input folder.
+
+---
+
+## Contributing & License
+
+- See [CONTRIBUTING.md](CONTRIBUTING.md).
+- Licensed under the [MIT License](LICENSE).

@@ -3,6 +3,9 @@ __pycache__/
 *.pyc
 *.pyo
 
+# Intermediate frame exports
+ezgif-*/
+
 # Vercel & Node
 .vercel
 node_modules/
@@ -14,5 +17,3 @@ npm-debug.log*
 # OS
 .DS_Store
 Thumbs.db
-
-.vercel
